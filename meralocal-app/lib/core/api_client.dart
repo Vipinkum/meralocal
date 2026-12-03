@@ -34,18 +34,18 @@ class ApiClient {
   }
 
   Future<dynamic> get(String path, {Map<String, String>? query}) async {
-    return _handle(await http.get(_uri(path, query), headers: _headers).timeout(const Duration(seconds: 20)));
+    return _handle(await http.get(_uri(path, query), headers: _headers).timeout(const Duration(seconds: 60)));
   }
 
   Future<dynamic> post(String path, [Map<String, dynamic>? body]) async {
     return _handle(await http
         .post(_uri(path), headers: _headers, body: jsonEncode(body ?? {}))
-        .timeout(const Duration(seconds: 20)));
+        .timeout(const Duration(seconds: 60)));
   }
 
   Future<dynamic> put(String path, Map<String, dynamic> body) async {
     return _handle(
-        await http.put(_uri(path), headers: _headers, body: jsonEncode(body)).timeout(const Duration(seconds: 20)));
+        await http.put(_uri(path), headers: _headers, body: jsonEncode(body)).timeout(const Duration(seconds: 60)));
   }
 
   dynamic _handle(http.Response r) {
