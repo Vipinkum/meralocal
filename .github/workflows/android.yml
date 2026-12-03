@@ -8,6 +8,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: meralocal-app
@@ -38,8 +40,18 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release --dart-define=API_BASE=https://meralocal.onrender.com/api/v1
 
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk MeraLocal.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: MeraLocal-APK
-          path: meralocal-app/build/app/outputs/flutter-apk/app-release.apk
+          path: meralocal-app/MeraLocal.apk
           if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Mera Local v${{ github.run_number }}
+          files: meralocal-app/MeraLocal.apk
