@@ -15,7 +15,7 @@ RUN composer create-project laravel/laravel . --no-interaction --prefer-dist \
 COPY meralocal-api/ /app/
 
 RUN composer dump-autoload --optimize \
-    && chmod -R 777 storage bootstrap/cache
+    && chmod -R 777 storage bootstrap/cache && rm -f .env
 
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
