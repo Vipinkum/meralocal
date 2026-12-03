@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: meralocal
+    runtime: docker
+    plan: free
+    healthCheckPath: /admin/login
+    envVars:
+      - key: APP_ENV
+        value: staging          # demo mode: fixed OTP 123456 + demo workers. Use production + sms later.
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true     # Render makes a random value; replace with "base64:..." if Laravel complains
+      - key: APP_URL
+        sync: false             # e.g. https://meralocal.onrender.com
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false             # Neon connection string
+      - key: OTP_MODE
+        value: testing
+      - key: OTP_TESTING_CODE
+        value: "123456"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
