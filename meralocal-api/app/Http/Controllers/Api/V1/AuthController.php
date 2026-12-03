@@ -37,7 +37,7 @@ class AuthController extends Controller
         ]);
 
         if (! $this->otp->verify($data['phone'], $data['code'])) {
-            throw ValidationException::withMessages(['code' => ['Invalid or expired OTP.']]);
+            throw ValidationException::withMessages(['code' => ['Wrong or expired OTP. Please send the OTP again.']]);
         }
 
         $user = User::where('phone', $data['phone'])->first();
@@ -49,6 +49,7 @@ class AuthController extends Controller
                 'phone' => $data['phone'],
                 'role' => $data['role'] ?? 'customer',
                 'language' => 'hi',
+                'is_active' => true,
             ]);
 
             if ($user->isWorker()) {
